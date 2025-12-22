@@ -1,0 +1,16 @@
+@startuml
+Actor User
+
+rectangle "Ingress" as Ingress {
+  User --> Ingress : Enters
+  Ingress --> User : Check if registered
+}
+
+alt User is registered
+  User --> "Market" as Market : Clicks into a market
+  Market --> User : Market information retrieved and shown
+else User is not registered
+  Ingress --> User : Ask to sign in
+end
+
+@enduml
